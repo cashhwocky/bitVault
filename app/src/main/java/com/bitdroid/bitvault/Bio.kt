@@ -50,8 +50,7 @@ object Bio {
                     if (ci != null) done(Result.Ok(ci)) else done(Result.Error("No cipher"))
                 }
                 override fun onAuthenticationError(code: Int, msg: CharSequence) {
-                    if (code == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED || code == BiometricPrompt.BIOMETRIC_ERROR_CANCELED ||
-                        code == BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON) done(Result.Cancelled)
+                    if (code == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED || code == BiometricPrompt.BIOMETRIC_ERROR_CANCELED) done(Result.Cancelled)
                     else done(Result.Error(msg.toString()))
                 }
             })
